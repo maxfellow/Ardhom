@@ -788,6 +788,47 @@ footer .wm svg{width:100%;height:auto;display:block}
 .hero-grid .about p.h1c{color:var(--fg,inherit);font-weight:400;margin:0;max-width:none}
 .jrow{overflow:hidden}.jrow h3{min-width:0;overflow-wrap:break-word}
 .ic{display:inline-block;width:.78em;height:.78em;vertical-align:-.04em;flex:none}
+/* ===== v19: plan reader ===== */
+.up{display:grid;grid-template-columns:var(--col) minmax(0,1fr) minmax(0,1.1fr);gap:0;padding:72px max(16px,env(safe-area-inset-right,0px)) 72px 0}
+.up-l{grid-column:2;padding:0 48px 0 8px;display:grid;gap:18px;align-content:start}
+.up-l .k{font-size:13px;color:#E8B79C}
+.up-l h2{font-size:clamp(34px,4vw,68px);line-height:1;letter-spacing:-.04em;max-width:13ch;text-wrap:balance}
+.up-l p.m{color:var(--muted);max-width:42ch;font-size:16px;line-height:1.6}
+.up-l ol{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--line);max-width:44ch}
+.up-l li{display:grid;grid-template-columns:40px 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.up-l li span{color:var(--muted)}
+.up-f,.up-r{grid-column:3;display:grid;gap:14px;align-content:start;min-width:0}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:8px;min-height:190px;border:1px dashed rgba(246,238,227,.45);cursor:pointer;padding:24px;transition:background-color .4s,border-color .4s}
+.drop:hover,.drop.on{background:rgba(246,238,227,.07);border-color:#F6EEE3}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .dt{font-size:clamp(22px,2vw,30px);letter-spacing:-.02em}
+.drop .ds{font-size:13px;color:var(--muted)}
+.up .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.up label.f{display:grid;gap:8px;font-size:13px;color:var(--muted);border:0;padding:0;margin:0;min-width:0;position:static}
+.up .row2>*{min-width:0}
+.up label.f input{box-sizing:border-box;max-width:100%}
+.up label.f input{min-height:52px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:20px;padding:0 14px;outline:none;width:100%}
+.up label.f input:focus{border-color:currentColor}
+.up .go2{min-height:60px;background:#F2E9DC;color:#2E1A10;border:0;font:inherit;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 22px;transition:background-color .3s,transform .5s var(--ez)}
+.up .go2:hover{background:#fff;transform:translate3d(0,-2px,0)}
+.up .go2[disabled]{opacity:.6;cursor:wait}
+.up .st{font-size:14px;color:var(--muted);min-height:1.4em;line-height:1.5}
+.up .st a{color:inherit}
+.up .bar2{height:2px;background:var(--line);overflow:hidden}
+.up .bar2 i{display:block;height:100%;width:30%;background:#F2E9DC;animation:upb 1.4s ease-in-out infinite}
+@keyframes upb{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+.up-r .big{font-size:clamp(64px,7vw,128px);letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums}
+.up-r .big small{display:block;font-size:14px;letter-spacing:0;line-height:1.45;color:var(--muted);margin-top:14px}
+.up-r dl{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line);margin:0}
+.up-r dt,.up-r dd{padding:13px 0;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+.up-r dt{color:var(--muted)}.up-r dd{text-align:right;font-variant-numeric:tabular-nums;padding-left:16px}
+.up-r .bl{font-size:13px;color:var(--muted);line-height:1.55}
+.up-r .wa{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 22px;background:#F2E9DC;color:#2E1A10;text-decoration:none;font-size:15px}
+.up-r .again{justify-self:start;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;font:inherit;font-size:13px;padding:0 0 4px;cursor:pointer}
+@media (max-width:899px){
+  .up{grid-template-columns:minmax(0,1fr);padding:56px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));gap:32px}
+  .up-l,.up-f,.up-r{grid-column:1;padding:0}
+}
 /* ===== v17: block wall ===== */
 .bwall{position:relative;margin:56px 0 8px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 var(--col);touch-action:pan-y}
 .bwall .rows{display:grid;gap:5px;padding-left:8px}
@@ -1661,7 +1702,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.dv::-webkit-scrollbar,*::-webki
         ['Afternoon','Cool and steady indoors.','Concrete block warms up · Brick is moderate'],
         ['Finished wall','About the price of laterite, once plaster and paint are counted.','Every other wall still has its finish to pay for']];
       return headH('Plan your build','Your Kemp count in a minute · Delivered across India')+
-      '<div class="pl" id="plc"><div class="pl-in">'+
+      '<div class=\"band t-clay up\" id=\"upl\"><div class=\"up-l rv\"><p class=\"k\">Upload your plan</p><h2>Send the drawing. We count the blocks.</h2><p class=\"m\">Upload your floor plan and our plan reader measures the walls and estimates your Kemp blocks in about a minute.</p>'+
+        '<ol><li><span>01</span>Upload a PDF or a clear photo of the plan</li><li><span>02</span>Tell us the wall height and number of floors</li><li><span>03</span>See your 8 and 6 inch block count</li></ol></div>'+
+        '<form class=\"up-f rv\" id=\"upf\" novalidate><label class=\"drop\" id=\"updrop\"><input type=\"file\" id=\"upfile\" accept=\"application/pdf,image/*\"><span class=\"dt\" id=\"updt\">Choose your plan</span><span class=\"ds\" id=\"upds\">PDF, JPG or PNG · up to 3 pages are read</span></label>'+
+        '<div class=\"row2\"><label class=\"f\">Wall height, ft<input id=\"upht\" inputmode=\"decimal\" value=\"10\" autocomplete=\"off\"></label><label class=\"f\">Floors<input id=\"upfl\" inputmode=\"numeric\" value=\"1\" autocomplete=\"off\"></label></div>'+
+        '<button type=\"submit\" class=\"go2\" id=\"upgo\"><span>Count my blocks</span><span aria-hidden=\"true\">→</span></button><div class=\"bar2\" id=\"upbar\" hidden><i></i></div><p class=\"st\" id=\"upst\" aria-live=\"polite\"></p></form>'+
+        '<div class=\"up-r\" id=\"upr\" hidden aria-live=\"polite\"></div></div>'+
+      '<div class=\"pl\" id=\"plc\"><div class="pl-in">'+
         '<div class="rg rv"><label for="p-area">Built-up area per floor</label><div class="stp"><button type="button" data-t="p-area" data-d="-100" aria-label="Less area">−</button><input id="p-area" inputmode="numeric" autocomplete="off" value="1,800"><span class="u">sq ft</span><button type="button" data-t="p-area" data-d="100" aria-label="More area">+</button></div></div>'+
         '<div class="rg rv"><label for="p-fl">Floors</label><div class="stp"><button type="button" data-t="p-fl" data-d="-1" aria-label="Fewer floors">−</button><input id="p-fl" inputmode="numeric" autocomplete="off" value="2"><span class="u">floors</span><button type="button" data-t="p-fl" data-d="1" aria-label="More floors">+</button></div></div>'+
         '<div class="rg rv"><label for="p-ht">Wall height per floor</label><div class="stp"><button type="button" data-t="p-ht" data-d="-0.5" aria-label="Lower">−</button><input id="p-ht" inputmode="decimal" autocomplete="off" value="10"><span class="u">ft</span><button type="button" data-t="p-ht" data-d="0.5" aria-label="Higher">+</button></div></div>'+
@@ -1726,12 +1773,45 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.dv::-webkit-scrollbar,*::-webki
     h+='</div><footer class="dfoot t-ivory">'+$('#foot').innerHTML+'</footer>';
     dv.innerHTML=h;
     dvImgs=$$('img.px',dv);dvTxt=$$('.tp',dv);dvTxt.forEach(function(el){el._p=parseFloat(el.dataset.p)||.1});
-    imgLoad(dv);observeReveal(dv);bindPrev(dv);if(key==='plan')initPlan(dv);$$('[data-wall]',dv).forEach(initWall);
+    imgLoad(dv);observeReveal(dv);bindPrev(dv);if(key==='plan'){initPlan(dv);initUpload(dv)}$$('[data-wall]',dv).forEach(initWall);
     $('#dvBack',dv).addEventListener('click',goBack);
     var g=$('#dvGo',dv);if(g)g.addEventListener('click',function(){closeDetail();setTimeout(function(){var t=$('#contact');if(lenis)lenis.scrollTo(t,{duration:1.4});else t.scrollIntoView({behavior:'smooth'})},500)});
     var n=$('.nx',dv);if(n)n.addEventListener('click',function(){location.hash=this.dataset.k});
     dv.scrollTop=0;lastDvY=-1;
   }
+  function initUpload(root){var f=$('#upf',root);if(!f)return;var file=$('#upfile',root),dt=$('#updt',root),ds=$('#upds',root),st=$('#upst',root),go=$('#upgo',root),bar=$('#upbar',root),out=$('#upr',root),drop=$('#updrop',root),WA='https://wa.me/918660167354';
+    function fmt(n){return Math.round(n).toLocaleString('en-IN')}
+    function say(t){st.innerHTML=t}
+    function waLink(msg){return WA+'?text='+encodeURIComponent(msg)}
+    file.addEventListener('change',function(){var x=file.files[0];if(x){dt.textContent=x.name.length>40?x.name.slice(0,37)+'…':x.name;ds.textContent=(x.size/1048576).toFixed(1)+' MB · ready';drop.classList.add('on');say('')}});
+    function toJpeg(src,w,h){var M=2000,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(src,0,0,c.width,c.height);var q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>1300000&&q>.4){q-=.15;d=c.toDataURL('image/jpeg',q)}return d.split(',')[1]}
+    function loadPdfJs(){return new Promise(function(ok,no){if(window.pdfjsLib)return ok(window.pdfjsLib);var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';sc.onload=function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(window.pdfjsLib)};sc.onerror=no;document.head.appendChild(sc)})}
+    function pdfPages(x){return loadPdfJs().then(function(lib){return x.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise})}).then(function(doc){var n=Math.min(3,doc.numPages),jobs=[];for(var i=1;i<=n;i++)jobs.push(doc.getPage(i).then(function(p){var v=p.getViewport({scale:1}),sc=2000/Math.max(v.width,v.height),vp=p.getViewport({scale:sc}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);return p.render({canvasContext:g,viewport:vp}).promise.then(function(){return toJpeg(c,c.width,c.height)})}));return Promise.all(jobs)})}
+    function imgPage(x){return new Promise(function(ok,no){var u=URL.createObjectURL(x),im=new Image();im.onload=function(){try{ok([toJpeg(im,im.naturalWidth,im.naturalHeight)])}catch(e){no(e)}URL.revokeObjectURL(u)};im.onerror=no;im.src=u})}
+    function busy(b){go.disabled=b;bar.hidden=!b}
+    function show(r,h,fl){var t=r.total,all=t.blocks8+t.blocks6,rows='<dt>Kemp Wall, 8 inch</dt><dd>'+fmt(t.blocks8)+' blocks</dd><dt>Kemp Partition, 6 inch</dt><dd>'+fmt(t.blocks6)+' blocks</dd><dt>Outer wall area</dt><dd>'+fmt(t.wall8_sqft)+' sq ft</dd><dt>Inner wall area</dt><dd>'+fmt(t.wall6_sqft)+' sq ft</dd>';
+      if(r.buildings.length>1)r.buildings.forEach(function(b){rows+='<dt>'+b.name.replace(/[<>&]/g,'')+'</dt><dd>'+fmt(b.blocks8+b.blocks6)+' blocks</dd>'});
+      var conf={high:'The plan was clear and well dimensioned.',medium:'Some dimensions were estimated from the drawing.',low:'The plan was hard to read, so treat this as a rough guide.'}[r.confidence]||'';
+      var msg='Hello Ardhom, I uploaded my plan on your website.\n\nEstimate: about '+fmt(all)+' Kemp blocks ('+fmt(t.blocks8)+' wall, '+fmt(t.blocks6)+' partition)\nWall height: '+h+' ft, floors: '+fl+'\n\nI would like an exclusive quote. I will attach my plan here.';
+      out.innerHTML='<p class="big">'+fmt(all)+'<small>Kemp blocks, estimated from your plan · '+h+' ft walls · '+fl+(fl>1?' floors':' floor')+'</small></p><dl>'+rows+'</dl><p class="bl">'+conf+' '+String(r.notes||'').replace(/[<>&]/g,'')+' Includes 4% for breakage. Your exact count comes from our team.</p><a class="wa" href="'+waLink(msg)+'" target="_blank" rel="noopener"><span>Get an exclusive quote</span><span aria-hidden="true">→</span></a><button type="button" class="again">Upload another plan</button>';
+      out.hidden=false;f.hidden=true;$('.again',out).addEventListener('click',function(){out.hidden=true;f.hidden=false;say('')});
+      out.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    f.addEventListener('submit',function(e){e.preventDefault();var x=file.files[0];if(!x){say('Choose your plan first.');return}
+      if(x.size>40*1048576){say('That file is too large. Please upload a PDF or photo under 40 MB.');return}
+      var h=Math.min(30,Math.max(7,parseFloat(($('#upht',root).value||'10').replace(/[^0-9.]/g,''))||10)),fl=Math.min(10,Math.max(1,parseInt($('#upfl',root).value,10)||1));
+      busy(true);say('Preparing your plan…');
+      var isPdf=/pdf$/i.test(x.type)||/\.pdf$/i.test(x.name);
+      (isPdf?pdfPages(x):imgPage(x)).then(function(pages){say('Reading the walls. This takes about a minute…');
+        return fetch('/api/count',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({images:pages,height:h,floors:fl})})})
+      .then(function(r){return r.json().catch(function(){return {error:'ai_failed'}}).then(function(j){j._s=r.status;return j})})
+      .then(function(j){busy(false);
+        if(j.ok){say('');show(j,h,fl);return}
+        var help=' <a href="'+waLink('Hello Ardhom, please count the Kemp blocks for my plan. I will attach it here.')+'" target="_blank" rel="noopener">Send it on WhatsApp</a> and we will count it for you.';
+        if(j.error==='not_configured')say('Our plan reader is being set up.'+help);
+        else if(j.error==='too_many')say('You have uploaded several plans in the last hour. Please try again later, or'+help.replace(' <a','<a').replace('Send','send'));
+        else if(j.reason==='not_plan')say('This does not look like a floor plan. Please upload the drawing with rooms and dimensions, or'+help.replace('Send','send'));
+        else say('We could not read this plan right now.'+help)})
+      .catch(function(){busy(false);say('We could not read this file. Try a PDF, JPG or PNG, or <a href="'+waLink('Hello Ardhom, please count the Kemp blocks for my plan. I will attach it here.')+'" target="_blank" rel="noopener">send it on WhatsApp</a>.')})})}
   function initPlan(root){var lim={'p-area':[100,500000,0],'p-fl':[1,100,0],'p-ht':[7,30,1],'p-cw':[0,100000,0]},last={},wa=$('#p-wa',root);
     function fmt(n){return Math.round(n).toLocaleString('en-IN')}
     function val(id){var el=$('#'+id,root),v=parseFloat(String(el.value).replace(/[^0-9.]/g,''));var L=lim[id];if(!isFinite(v))v=L[0];return Math.min(L[1],Math.max(L[0],v))}
